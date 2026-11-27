@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Գառնի Լայն — Վիտամինների Լաբորատորիա</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #e6f4f1;
+      --accent: #0284c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      background: var(--primary);
+      color: var(--white);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: var(--white);
+      padding: 72px 20px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--primary-dark);
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter & Search Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      background: var(--white);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .vitamin-tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .vitamin-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Quality Steps */
+    .step-number {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Contact Form */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      background: var(--white);
+      padding: 32px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+      display: none;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo"><span>GL</span> Գառնի Լայն Լաբորատորիա</a>
+      <nav>
+        <a href="#about">Լաբորատորիա</a>
+        <a href="#vitamins">Վիտամիններ</a>
+        <a href="#quality">Որակի վերահսկում</a>
+        <a href="#contact">Կապ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Լաբորատոր հետազոտություններ և որակի վերահսկում</div>
+      <h1>Գառնի Լայն — Վիտամինների Լաբորատորիա</h1>
+      <p>Ժամանակակից լաբորատոր լուծումներ, վիտամինային համալիրների ճշգրիտ փորձարկում և միջազգային չափանիշներին համապատասխան որակի ապահովում։</p>
+      <a href="#vitamins" class="btn">Դիտել վիտամինային ուղղությունները</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>Մեր Լաբորատորիայի Մասին</h2>
+      <p>Մենք իրականացնում ենք վիտամինային հումքի և պատրաստի նմուշների համալիր լաբորատոր վերլուծություն։</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Ճշգրիտ վերլուծություն</h3>
+        <p>Յուրաքանչյուր նմուշ անցնում է բաղադրության և ակտիվ նյութերի քանակական ստուգում ժամանակակից լաբորատոր սարքավորումներով։</p>
+      </div>
+      <div class="card">
+        <h3>Անվտանգության չափանիշներ</h3>
+        <p>Հումքի և պատրաստի արտադրանքի մանրէաբանական և ֆիզիկաքիմիական մաքրության խիստ վերահսկողություն բոլոր փուլերում։</p>
+      </div>
+      <div class="card">
+        <h3>Կայունության թեստավորում</h3>
+        <p>Պահպանման տարբեր ջերմաստիճանային և խոնավության պայմաններում վիտամինների ակտիվության պահպանման մշտադիտարկում։</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vitamins">
+    <div class="section-title">
+      <h2>Վիտամինների Կատալոգ</h2>
+      <p>Որոնեք կամ ֆիլտրեք վիտամինային խմբերը ըստ լուծելիության և նշանակության։</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Որոնել ըստ անվանման կամ նշանակության...">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Բոլորը</button>
+        <button class="filter-btn" data-filter="water">Ջրալույծ</button>
+        <button class="filter-btn" data-filter="fat">Ճարպալույծ</button>
+        <button class="filter-btn" data-filter="complex">Համալիրներ</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="vitaminsGrid"></div>
+  </section>
+
+  <section id="quality">
+    <div class="section-title">
+      <h2>Որակի Վերահսկման Փուլերը</h2>
+      <p>Աշխատանքային գործընթացը կազմակերպվում է 4 պարտադիր ստուգման փուլով։</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-number">1</div>
+        <h3>Մուտքային հումքի ստուգում</h3>
+        <p>Ստացվող բաղադրիչների փաստաթղթային և լաբորատոր նույնականացում մինչև արտադրական փուլ մտնելը։</p>
+      </div>
+      <div class="card">
+        <div class="step-number">2</div>
+        <h3>Դոզավորման ճշգրտություն</h3>
+        <p>Ակտիվ վիտամինային միավորների համամասնության ստուգում տեխնոլոգիական քարտին համապատասխան։</p>
+      </div>
+      <div class="card">
+        <div class="step-number">3</div>
+        <h3>Վերջնական սերտիֆիկացում</h3>
+        <p>Պատրաստի խմբաքանակի լաբորատոր արձանագրության ձևակերպում և պահպանման պայմանների հաստատում։</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Հետադարձ Կապ</h2>
+      <p>Հարցերի կամ համագործակցության առաջարկների համար ուղարկեք հաղորդագրություն լաբորատորիա։</p>
+    </div>
+    <div class="contact-wrapper">
+      <div>
+        <h3 style="margin-bottom: 12px; color: var(--primary-dark);">Կոնտակտային տվյալներ</h3>
+        <p style="margin-bottom: 10px; color: var(--muted);"><strong>Կազմակերպություն.</strong> «Գառնի Լայն» վիտամինների լաբորատորիա</p>
+        <p style="margin-bottom: 10px; color: var(--muted);"><strong>Հասցե.</strong> ՀՀ, ք. Երևան</p>
+        <p style="margin-bottom: 10px; color: var(--muted);"><strong>Աշխատանքային ժամեր.</strong> Երկուշաբթի – Ուրբաթ, 09:00 – 18:00</p>
+        <p style="color: var(--muted);"><strong>Էլ․ փոստ.</strong> lab@garniline-demo.am</p>
+      </div>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Անուն Ազգանուն</label>
+          <input type="text" id="name" required placeholder="Օրինակ՝ Անահիտ Մանուկյան">
+        </div>
+        <div class="form-group">
+          <label for="email">Էլ․ փոստ կամ հեռախոս</label>
+          <input type="text" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Հաղորդագրություն</label>
+          <textarea id="message" rows="3" required placeholder="Գրեք ձեր հարցը..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Ուղարկել հարցումը</button>
+        <div class="status-msg" id="statusMsg">Շնորհակալություն։ Ձեր հաղորդագրությունը հաջողությամբ գրանցվեց։</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Գառնի Լայն — Վիտամինների Լաբորատորիա։ Բոլոր իրավունքները պաշտպանված են։</p>
+  </footer>
+
+  <script>
+    const vitaminsData = [
+      {
+        name: "Վիտամին C (Ասկորբինաթթու)",
+        category: "water",
+        categoryLabel: "Ջրալույծ",
+        description: "Հակաօքսիդանտային պաշտպանություն, իմունային համակարգի ամրապնդում և կոլագենի սինթեզի աջակցում։",
+        form: "Փոշի / Դեղահատ",
+        standard: "ISO / GMP ստուգում"
+      },
+      {
+        name: "Վիտամին D3 (Խոլեկալցիֆերոլ)",
+        category: "fat",
+        categoryLabel: "Ճարպալույծ",
+        description: "Կալցիումի և ֆոսֆորի յուրացման կարգավորում, ոսկրային համակարգի և իմունիտետի աջակցում։",
+        form: "Յուղային լուծույթ / Պատիճ",
+        standard: "HPLC վերլուծություն"
+      },
+      {
+        name: "B խմբի վիտամինների համալիր",
+        category: "complex",
+        categoryLabel: "Համալիր",
+        description: "B1, B2, B6 և B12 վիտամինների հավասարակշռված համադրություն նյարդային համակարգի և էներգափոխանակության համար։",
+        form: "Պատիճ / Դեղահատ",
+        standard: "Խմբաքանակային տիտրում"
+      },
+      {
+        name: "Վիտամին E (Տոկոֆերոլ)",
+        category: "fat",
+        categoryLabel: "Ճարպալույծ",
+        description: "Բջջային թաղանթների պաշտպանություն օքսիդատիվ սթրեսից և նյութափոխանակության բարելավում։",
+        form: "Փափուկ պատիճ",
+        standard: "Սպեկտրոֆոտոմետրիա"
+      },
+      {
+        name: "Վիտամին B9 (Ֆոլաթթու)",
+        category: "water",
+        categoryLabel: "Ջրալույծ",
+        description: "Բջջային բաժանման և արյունաստեղծման գործընթացների կարգավորման հիմնական բաղադրիչ։",
+        form: "Դեղահատ",
+        standard: "Մաքրության թեստ 99.5%"
+      },
+      {
+        name: "Իմունո-Մուլտիվիտամին",
+        category: "complex",
+        categoryLabel: "Համալիր",
+        description: "Վիտամին C, D3 և ցինկի համակցված բանաձև՝ սեզոնային դիմադրողականության բարձրացման համար։",
+        form: "Լուծվող դեղահատ",
+        standard: "Կայունության թեստ"
+      }
+    ];
+
+    const grid = document.getElementById("vitaminsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    let currentFilter = "all";
+
+    function renderVitamins() {
+      const query = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtered = vitaminsData.filter(item => {
+        const matchesCategory = currentFilter === "all" || item.category === currentFilter;
+        const matchesSearch = item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted);">Համապատասխան վիտամին չի գտնվել։</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="vitamin-tag">${item.categoryLabel}</span>
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <div class="vitamin-meta">
+            <span><strong>Ձև.</strong> ${item.form}</span>
+            <span>${item.standard}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderVitamins();
+      });
+    });
+
+    searchInput.addEventListener("input", renderVitamins);
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("statusMsg").style.display = "block";
+      this.reset();
+    });
+
+    renderVitamins();
+  </script>
+</body>
+</html>
